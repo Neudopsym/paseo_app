@@ -148,6 +148,7 @@ section.view{display:flex;flex-direction:column;gap:14px}
   text-decoration-line:underline;text-decoration-thickness:3px;text-decoration-color:transparent;text-underline-offset:7px}
 .ptarget .w.ok{color:var(--olive);text-decoration-color:var(--olive)}
 .ptarget .w.close{text-decoration-color:var(--accent);text-decoration-style:dotted}
+.ptarget .w.free{color:var(--muted);text-decoration:none}
 .ptarget .w.miss{color:var(--warn);text-decoration-color:var(--warn);text-decoration-style:wavy}
 .ptarget + .sk{margin-top:10px}
 .sk{font-size:1.1rem;color:var(--muted);font-weight:500}
@@ -585,7 +586,18 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
    "noRecog": "Telefón teraz nevie rozpoznávať španielčinu.",
    "testPhrase": "Hola, ¿qué tal? Vamos a aprender español.",
    "nearMiss": "Pozor na dĺžne a ñ: "
-  }
+  },
+  "freeStems": [
+   "bratislav",
+   "kosic",
+   "zilin",
+   "poprad",
+   "brno",
+   "nitr",
+   "presov",
+   "trnav"
+  ],
+  "freeChars": "[šžčťďľĺŕňýäôě]"
  },
  "ru": {
   "code": "ru",
@@ -700,7 +712,18 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
    "nearMiss": "Takmer, pozor na písmeno й: ",
    "kbdPhone": "Písať klávesnicou telefónu",
    "kbdScreen": "Písať azbukou na obrazovke"
-  }
+  },
+  "freeStems": [
+   "братислав",
+   "кошиц",
+   "кошице",
+   "жилин",
+   "попрад",
+   "брно",
+   "нитр",
+   "прешов",
+   "трнав"
+  ]
  }
 }
 </script>
@@ -1052,7 +1075,10 @@ const quiz = () => S.mode === "quiz";
 const lText = () => lStep === "sentence" ? lItem.ex : lItem.es;
 const lTrans = () => lStep === "sentence" ? lItem.exSk : lItem.sk;
 const lKey = () => lItem.id + ":" + lStep;
-const lToks = () => lText().split(/\s+/).filter(Boolean).map(raw => ({raw, n: norm(raw), s: ""}));
+// Slovak names (Košice, Bratislava…) are not judged: the recognizer of the target language cannot hear them right.
+const FREE_STEMS = (LANG.freeStems || []).map(norm), FREE_RE = LANG.freeChars ? new RegExp(LANG.freeChars, "i") : null;
+const isFree = (raw, n) => !!n && (FREE_STEMS.some(f => n.startsWith(f)) || !!(FREE_RE && FREE_RE.test(raw)));
+const lToks = () => lText().split(/\s+/).filter(Boolean).map(raw => { const n = norm(raw); return {raw, n, s: "", free: isFree(raw, n)}; });
 const listening = () => !!(dict && dict.active());
 function tick(){ const now = Date.now(); if (lastAct) P.mins += Math.min(now - lastAct, 120000) / 60000; lastAct = now; }
 function lPhase(text, you){ $("lPhase").textContent = text; $("stage").classList.toggle("speak-you", !!you); }
@@ -1108,7 +1134,8 @@ async function playPrompt(){
   } catch (e) { if (e !== STOP) console.error(e); }
 }
 function evaluateLesson(){
-  const toks = lToks(), words = toks.filter(t => t.n);
+  const toks = lToks(), words = toks.filter(t => t.n && !t.free);
+  toks.forEach(t => { if (t.free) t.s = "free"; });
   const H = norm(heard).split(" ").filter(Boolean);
   if (!H.length) { lPhase("Nič som nepočul. Ťukni a skús to znova, bližšie k telefónu.", true); return; }
   const st = align(words.map(t => t.n), H);
