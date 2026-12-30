@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paseo</title>
-<meta name="description" content="Kurzy španielčiny a ruštiny A1–B2: lekcie, kartičky, gramatika a kontrola výslovnosti.">
+<meta name="description" content="Kurzy španielčiny, ruštiny a angličtiny A1–B2: lekcie, kartičky, gramatika a kontrola výslovnosti.">
 <meta name="theme-color" content="#DFF3D6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -12,7 +12,7 @@
 /* VOICE: a calm, quiet coach for a walk in the park.
    IDEA: a pocket course book: chapters by level, each with its word list, a spoken drill and a dialogue.
    COLOUR: fresh park greens on a light green ground, one strong green accent.
-   TYPE: Lexend for Spanish phrases and headings, Noto Sans for Russian, Figtree for text.
+   TYPE: Lexend for Spanish and English phrases and headings, Noto Sans for Russian, Figtree for text.
    LAYOUT: one narrow app column, sticky practice controls, fixed bottom tab bar. */
 :root{
   --bg:#DFF3D6; --surface:#FFFFFF; --ink:#1A1D1B; --muted:#555B57; --line:#D9E8D6;
@@ -246,12 +246,13 @@ details.chap > summary > span:first-child{flex:1;min-width:0}
 .chap-in{padding:0 12px 12px;display:flex;flex-direction:column;gap:12px}
 .gsec{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
 .chap-in .gsec:first-child{border-top:0;padding-top:0}
-#gConjList .gsec{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
+#gConjList .gsec,#gVerbs>.gsec{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:14px}
 .gsec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .gsec p{margin:0;font-size:.95rem;line-height:1.55}
 .gsec i,.gtable i{color:var(--olive);font-weight:500}
 .ctable td{padding:6px 8px;white-space:nowrap}
 .ctable th{white-space:nowrap}
+.ptable td{padding:7px 8px} .ptable th{padding:8px}
 .per{color:var(--muted);font-size:.82rem;white-space:normal!important;min-width:64px}
 button.form{border:0;background:none;padding:2px 0;font:inherit;font-family:var(--display);font-weight:500;color:var(--ink);text-align:left}
 button.form b{color:var(--olive);font-weight:700}
@@ -296,6 +297,7 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
   <div class="picklist">
     <button class="pickbtn" data-pick="es"><svg class="flag" viewBox="0 0 750 500" aria-hidden="true"><rect width="750" height="500" fill="#AA151B"/><rect y="125" width="750" height="250" fill="#F1BF00"/></svg>Španielčina</button>
     <button class="pickbtn" data-pick="ru"><svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#FFFFFF"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg>Ruština</button>
+    <button class="pickbtn" data-pick="en"><svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#FFFFFF" stroke-width="8"/><path fill="#C8102E" d="M0 0 30 20 28.52 22.22-1.48 2.22zM60 40 30 20 31.48 17.78 61.48 37.78zM60 0 30 20 28.52 17.78 58.52-2.22zM0 40 30 20 31.48 22.22 1.48 42.22z"/><path d="M30 0V40M0 20H60" stroke="#FFFFFF" stroke-width="13.3"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>Angličtina</button>
   </div>
 </div>
 <div class="app">
@@ -339,7 +341,7 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
       <div class="group">
         <h3>Gramatika v tejto lekcii</h3>
         <div class="words scroll" id="lsGram"></div>
-        <a href="#gramatika" class="pkey">Celá gramatika A1–B2 →</a>
+        <a href="#gramatika" class="pkey" data-l="grammarLink">Celá gramatika A1–B2 →</a>
       </div>
     </div>
 
@@ -426,7 +428,7 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
   <section class="view" id="v-karticky" hidden>
     <div>
       <h2>Kartičky</h2>
-      <p class="lede">Vyber si všetky lekcie, celú úroveň alebo jednu lekciu. Slová, ktoré ešte nevieš, sa vracajú častejšie.</p>
+      <p class="lede" data-l="cardsLede">Vyber si všetky lekcie, celú úroveň alebo jednu lekciu. Slová, ktoré ešte nevieš, sa vracajú častejšie.</p>
     </div>
     <div class="row">
       <label for="cSel">Slová z</label>
@@ -457,11 +459,11 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
   <!-- GRAMMAR -->
   <section class="view" id="v-gramatika" hidden>
     <div>
-      <h2>Gramatika A1–B2</h2>
+      <h2 data-l="grammarTitle">Gramatika A1–B2</h2>
       <p class="lede" data-l="grammarLede">Príručka španielskej gramatiky: pravidlá, časovanie pravidelných slovies a nepravidelné slovesá.</p>
     </div>
     <div class="seg" id="gTabs" role="group" aria-label="Časti gramatiky">
-      <button data-g="rules">Pravidlá</button><button data-g="conj">Časovanie</button><button data-g="irr">Nepravidelné slovesá</button>
+      <button data-g="rules">Pravidlá</button><button data-g="conj" data-l="conjTab">Časovanie</button><button data-g="irr">Nepravidelné slovesá</button>
     </div>
 
     <div id="gRules" class="view">
@@ -481,7 +483,7 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
         <div class="scroll" style="padding:0 6px 10px"><table class="gtable" id="gGroups"></table></div>
       </details>
       <input type="search" id="gVerbSearch" data-lp="verbSearch" placeholder="Hľadať sloveso, napr. tener alebo mať" aria-label="Hľadať sloveso">
-      <p class="hint">Nepravidelné tvary sú zvýraznené. Ťukni na tvar a vypočuješ si ho.</p>
+      <p class="hint" data-l="irrHint">Nepravidelné tvary sú zvýraznené. Ťukni na tvar a vypočuješ si ho.</p>
       <div id="gVerbs" class="view"></div>
     </div>
   </section>
@@ -724,12 +726,640 @@ body.picking .pick{position:relative;display:flex;flex-direction:column;justify-
    "прешов",
    "трнав"
   ]
+ },
+ "en": {
+  "code": "en",
+  "speech": "en-GB",
+  "voiceExact": true,
+  "store": "paseo.en",
+  "title": "Paseo",
+  "description": "Kurz angličtiny A1–B2: lekcie, kartičky, gramatika a kontrola výslovnosti.",
+  "keys": [
+   [
+    "'"
+   ]
+  ],
+  "numEn": true,
+  "contractions": {
+   "i'm": "i am",
+   "you're": "you are",
+   "he's": "he is",
+   "she's": "she is",
+   "it's": "it is",
+   "we're": "we are",
+   "they're": "they are",
+   "that's": "that is",
+   "this's": "this is",
+   "there's": "there is",
+   "there're": "there are",
+   "here's": "here is",
+   "what's": "what is",
+   "where's": "where is",
+   "who's": "who is",
+   "how's": "how is",
+   "when's": "when is",
+   "name's": "name is",
+   "isn't": "is not",
+   "aren't": "are not",
+   "wasn't": "was not",
+   "weren't": "were not",
+   "don't": "do not",
+   "doesn't": "does not",
+   "didn't": "did not",
+   "can't": "can not",
+   "couldn't": "could not",
+   "wouldn't": "would not",
+   "haven't": "have not",
+   "hasn't": "has not",
+   "won't": "will not",
+   "i'd": "i would",
+   "you'd": "you would",
+   "he'd": "he would",
+   "she'd": "she would",
+   "we'd": "we would",
+   "they'd": "they would",
+   "i'll": "i will",
+   "you'll": "you will",
+   "he'll": "he will",
+   "she'll": "she will",
+   "we'll": "we will",
+   "they'll": "they will",
+   "i've": "i have",
+   "you've": "you have",
+   "we've": "we have",
+   "they've": "they have",
+   "it'd": "it would",
+   "it'll": "it will",
+   "there'd": "there would",
+   "there'll": "there will",
+   "that'd": "that would",
+   "that'll": "that will",
+   "who'd": "who would",
+   "who'll": "who will",
+   "should've": "should have",
+   "could've": "could have",
+   "would've": "would have",
+   "must've": "must have",
+   "might've": "might have",
+   "may've": "may have",
+   "shouldn't": "should not",
+   "mustn't": "must not",
+   "needn't": "need not",
+   "mightn't": "might not",
+   "hadn't": "had not",
+   "let's": "let us",
+   "who've": "who have",
+   "what've": "what have",
+   "where've": "where have",
+   "how've": "how have",
+   "what're": "what are",
+   "who're": "who are"
+  },
+  "sameSound": [
+   [
+    "two",
+    "to",
+    "too"
+   ],
+   [
+    "four",
+    "for"
+   ],
+   [
+    "eight",
+    "ate"
+   ],
+   [
+    "one",
+    "won"
+   ],
+   [
+    "hi",
+    "high"
+   ],
+   [
+    "bye",
+    "by",
+    "buy"
+   ],
+   [
+    "no",
+    "know"
+   ],
+   [
+    "son",
+    "sun"
+   ],
+   [
+    "sea",
+    "see"
+   ],
+   [
+    "red",
+    "read"
+   ],
+   [
+    "blue",
+    "blew"
+   ],
+   [
+    "new",
+    "knew"
+   ],
+   [
+    "week",
+    "weak"
+   ],
+   [
+    "meet",
+    "meat"
+   ],
+   [
+    "their",
+    "there"
+   ],
+   [
+    "right",
+    "write"
+   ],
+   [
+    "where",
+    "wear"
+   ],
+   [
+    "our",
+    "hour"
+   ],
+   [
+    "here",
+    "hear"
+   ],
+   [
+    "wait",
+    "weight"
+   ],
+   [
+    "whose",
+    "whos"
+   ],
+   [
+    "steak",
+    "stake"
+   ],
+   [
+    "flowers",
+    "flours"
+   ],
+   [
+    "piece",
+    "peace"
+   ],
+   [
+    "czech",
+    "check",
+    "cheque"
+   ],
+   [
+    "grey",
+    "gray"
+   ],
+   [
+    "colour",
+    "color"
+   ],
+   [
+    "favourite",
+    "favorite"
+   ],
+   [
+    "neighbour",
+    "neighbor"
+   ],
+   [
+    "neighbours",
+    "neighbors"
+   ],
+   [
+    "travelling",
+    "traveling"
+   ],
+   [
+    "mum",
+    "mom"
+   ],
+   [
+    "ok",
+    "okay"
+   ],
+   [
+    "mr",
+    "mister"
+   ],
+   [
+    "mrs",
+    "missis",
+    "missus"
+   ],
+   [
+    "kate",
+    "cate"
+   ],
+   [
+    "lily",
+    "lilly",
+    "lillie"
+   ],
+   [
+    "lucy",
+    "lucie"
+   ],
+   [
+    "green",
+    "greene"
+   ],
+   [
+    "brown",
+    "browne"
+   ],
+   [
+    "anna",
+    "ana"
+   ],
+   [
+    "whether",
+    "weather"
+   ],
+   [
+    "break",
+    "brake"
+   ],
+   [
+    "plane",
+    "plain"
+   ],
+   [
+    "fair",
+    "fare"
+   ],
+   [
+    "mail",
+    "male"
+   ],
+   [
+    "pair",
+    "pear"
+   ],
+   [
+    "hole",
+    "whole"
+   ],
+   [
+    "sale",
+    "sail"
+   ],
+   [
+    "sent",
+    "cent",
+    "scent"
+   ],
+   [
+    "through",
+    "threw"
+   ],
+   [
+    "past",
+    "passed"
+   ],
+   [
+    "allowed",
+    "aloud"
+   ],
+   [
+    "waste",
+    "waist"
+   ],
+   [
+    "weigh",
+    "way"
+   ],
+   [
+    "role",
+    "roll"
+   ],
+   [
+    "scene",
+    "seen"
+   ],
+   [
+    "bored",
+    "board"
+   ],
+   [
+    "heard",
+    "herd"
+   ],
+   [
+    "higher",
+    "hire"
+   ],
+   [
+    "which",
+    "witch"
+   ],
+   [
+    "wood",
+    "would"
+   ],
+   [
+    "rain",
+    "reign"
+   ],
+   [
+    "knight",
+    "night"
+   ],
+   [
+    "great",
+    "grate"
+   ],
+   [
+    "none",
+    "nun"
+   ],
+   [
+    "root",
+    "route"
+   ],
+   [
+    "site",
+    "sight"
+   ],
+   [
+    "stairs",
+    "stares"
+   ],
+   [
+    "sweet",
+    "suite"
+   ],
+   [
+    "tale",
+    "tail"
+   ],
+   [
+    "war",
+    "wore"
+   ],
+   [
+    "law",
+    "lore"
+   ],
+   [
+    "saw",
+    "sore"
+   ],
+   [
+    "father",
+    "farther"
+   ],
+   [
+    "caught",
+    "court"
+   ],
+   [
+    "storey",
+    "story"
+   ],
+   [
+    "realise",
+    "realize"
+   ],
+   [
+    "realised",
+    "realized"
+   ],
+   [
+    "recognise",
+    "recognize"
+   ],
+   [
+    "recognised",
+    "recognized"
+   ],
+   [
+    "apologise",
+    "apologize"
+   ],
+   [
+    "organise",
+    "organize"
+   ],
+   [
+    "theatre",
+    "theater"
+   ],
+   [
+    "centre",
+    "center"
+   ],
+   [
+    "programme",
+    "program"
+   ],
+   [
+    "travelled",
+    "traveled"
+   ],
+   [
+    "cancelled",
+    "canceled"
+   ],
+   [
+    "practise",
+    "practice"
+   ],
+   [
+    "licence",
+    "license"
+   ],
+   [
+    "tyre",
+    "tire"
+   ],
+   [
+    "behaviour",
+    "behavior"
+   ],
+   [
+    "humour",
+    "humor"
+   ],
+   [
+    "favour",
+    "favor"
+   ],
+   [
+    "rumour",
+    "rumor"
+   ],
+   [
+    "neighbourhood",
+    "neighborhood"
+   ],
+   [
+    "jewellery",
+    "jewelry"
+   ],
+   [
+    "purse",
+    "perse"
+   ],
+   [
+    "guest",
+    "guessed"
+   ],
+   [
+    "bear",
+    "bare"
+   ],
+   [
+    "dear",
+    "deer"
+   ],
+   [
+    "sauce",
+    "source"
+   ],
+   [
+    "floor",
+    "flaw"
+   ],
+   [
+    "flu",
+    "flew"
+   ],
+   [
+    "steal",
+    "steel"
+   ],
+   [
+    "toe",
+    "tow"
+   ],
+   [
+    "pause",
+    "paws"
+   ],
+   [
+    "principal",
+    "principle"
+   ],
+   [
+    "cue",
+    "queue"
+   ],
+   [
+    "grown",
+    "groan"
+   ],
+   [
+    "mind",
+    "mined"
+   ],
+   [
+    "missed",
+    "mist"
+   ],
+   [
+    "warn",
+    "worn"
+   ],
+   [
+    "beach",
+    "beech"
+   ],
+   [
+    "wine",
+    "whine"
+   ],
+   [
+    "soul",
+    "sole"
+   ],
+   [
+    "earn",
+    "urn"
+   ],
+   [
+    "fur",
+    "fir"
+   ],
+   [
+    "heal",
+    "heel"
+   ],
+   [
+    "mayor",
+    "mare"
+   ],
+   [
+    "bass",
+    "base"
+   ],
+   [
+    "idle",
+    "idol"
+   ],
+   [
+    "towed",
+    "toad"
+   ],
+   [
+    "moan",
+    "mown"
+   ],
+   [
+    "tide",
+    "tied"
+   ],
+   [
+    "guilt",
+    "gilt"
+   ],
+   [
+    "kernel",
+    "colonel"
+   ]
+  ],
+  "t": {
+   "courseTitle": "Kurz angličtiny A1–B2",
+   "courseLede": "44 lekcií podľa učebníc Headway.",
+   "voiceLabel": "Anglický hlas",
+   "typePlaceholder": "Napíš po anglicky",
+   "dirFwd": "Anglicky → slovensky",
+   "dirBack": "Slovensky → anglicky",
+   "grammarLede": "Príručka anglickej gramatiky: pravidlá, časy a nepravidelné slovesá.",
+   "grammarSearch": "Hľadať, napr. some, minulý čas, if",
+   "conjTab": "Časy",
+   "conjHint": "Veta, zápor a otázka vo všetkých osobách. Ťukni na tvar a vypočuješ si ho.",
+   "irrHint": "Základný tvar, minulý čas a príčastie. Tretí tvar sa používa od úrovne A2. Ťukni na tvar a vypočuješ si ho.",
+   "verbSearch": "Hľadať sloveso, napr. go alebo ísť",
+   "inLang": "po anglicky",
+   "noVoice": "Nenašiel som anglický hlas. V nastaveniach telefónu (Prevod textu na reč) si stiahni angličtinu.",
+   "noRecog": "Telefón teraz nevie rozpoznávať angličtinu.",
+   "testPhrase": "Hello! How are you? Let's learn English.",
+   "nearMiss": "Pozor na apostrof: ",
+   "lessonDone": "Celá lekcia je hotová. Ideme znova od začiatku, alebo si otvor kartičky.",
+   "badBackup": "Toto nie je platná záloha. Vlož celý skopírovaný text.",
+   "syncOn": "Pokrok je uložený v tvojom účte Claude, takže na mobile aj na počítači môžeš plynule pokračovať.",
+   "keysNote": "apostrof, napríklad I'm"
+  }
  }
 }
 </script>
 <script>
 /* ---------- Language picker: shown on every start; the course starts only after a choice ---------- */
-const PASEO_FLAGS = {es: '<svg class="flag" viewBox="0 0 750 500" aria-hidden="true"><rect width="750" height="500" fill="#AA151B"/><rect y="125" width="750" height="250" fill="#F1BF00"/></svg>', ru: '<svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#FFFFFF"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg>'};
+const PASEO_FLAGS = {es: '<svg class="flag" viewBox="0 0 750 500" aria-hidden="true"><rect width="750" height="500" fill="#AA151B"/><rect y="125" width="750" height="250" fill="#F1BF00"/></svg>', ru: '<svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#FFFFFF"/><rect y="2" width="9" height="2" fill="#0039A6"/><rect y="4" width="9" height="2" fill="#D52B1E"/></svg>', en: '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#FFFFFF" stroke-width="8"/><path fill="#C8102E" d="M0 0 30 20 28.52 22.22-1.48 2.22zM60 40 30 20 31.48 17.78 61.48 37.78zM60 0 30 20 28.52 17.78 58.52-2.22zM0 40 30 20 31.48 22.22 1.48 42.22z"/><path d="M30 0V40M0 20H60" stroke="#FFFFFF" stroke-width="13.3"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>'};
 const PASEO_LANGS = (() => { try { return JSON.parse(document.getElementById("paseo-langs").textContent); } catch(e){ return {}; } })();
 const PASEO_STANDALONE = !/claude|anthropic/i.test(location.hostname);
 window.__paseoInstall = null;
@@ -832,7 +1462,7 @@ function mergeP(a, b){
 }
 function setSync(on){
   $("syncNote").textContent = on ? "Pokrok sa ukladá do tvojho účtu" : (IN_CLAUDE ? "Pokrok sa ukladá v tomto prehliadači" : "Pokrok sa ukladá v tomto zariadení");
-  $("syncLong").textContent = on ? "Pokrok je uložený v tvojom účte Claude, takže na mobile aj na počítači pokračuješ tam, kde si skončil."
+  $("syncLong").textContent = on ? (LT.syncOn || "Pokrok je uložený v tvojom účte Claude, takže na mobile aj na počítači pokračuješ tam, kde si skončil.")
     : "Pokrok je uložený len v tomto zariadení. Ak vymažeš údaje prehliadača, stratí sa, preto si občas sprav zálohu.";
 }
 (async () => {
@@ -991,6 +1621,7 @@ function loadVoices(){
   const vs = synth.getVoices();
   const score = v => (vlang(v) === (LANG.speech || "es-ES").toLowerCase() ? 4 : 0) + (/google|premium|enhanced|neural|natural|siri|mónica|monica|jorge/i.test(v.name) ? 2 : 0);
   esVoices = vs.filter(v => vlang(v).startsWith(TL)).sort((a, b) => score(b) - score(a));
+  if (LANG.voiceExact) { const same = esVoices.filter(v => vlang(v) === LANG.speech.toLowerCase()); if (same.length) esVoices = same; }
   skVoice = vs.find(v => vlang(v).startsWith("sk")) || vs.find(v => vlang(v).startsWith("cs")) || null;
   if (S.readSk === null && vs.length) { S.readSk = !!skVoice; saveSettings(); }
   renderVoices();
@@ -1047,14 +1678,40 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 let dict = null, dictChecked = false, lItem = null, lStep = "phrase", lEval = null, revealed = false;
 let heard = "", attempting = false, pTimer = null, pHard = null, pState = "idle", lastAct = 0;
 const NUM = LANG.num || {};
+// English numbers in words: 21 → twenty one, 1985 → nineteen eighty five, 2020 → twenty twenty.
+const EN_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const EN_TENS = "zero ten twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+function enNum(n){
+  if (n < 20) return EN_ONES[n];
+  if (n < 100) return EN_TENS[Math.floor(n / 10)] + (n % 10 ? " " + EN_ONES[n % 10] : "");
+  if (n < 1000) return EN_ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " and " + enNum(n % 100) : "");
+  if (n >= 1100 && n < 2100 && n % 100 > 9 && Math.floor(n / 100) % 10) return enNum(Math.floor(n / 100)) + " " + enNum(n % 100);
+  if (n >= 2010 && n < 2100) return "twenty " + enNum(n % 100);
+  if (n < 1000000) return enNum(Math.floor(n / 1000)) + " thousand" + (n % 1000 ? (n % 1000 < 100 ? " and " : " ") + enNum(n % 1000) : "");
+  return String(n);
+}
+const CONTR = LANG.contractions || null;
+const straight = s => s.replace(/[’‘`´]/g, "'");
+const expand = s => CONTR ? straight(s).replace(/[a-z]+'[a-z]+/g, w => CONTR[w] || w).replace(/\bcannot\b/g, "can not") : s;
+// The recognizer writes "7:30", "£3.50" or "10:00"; the lesson has it in words.
+function enSpoken(s){
+  const pounds = (a, b) => " " + a + (a === "1" ? " pound " : " pounds ") + (b ? b + " " : "");
+  return expand(s
+    .replace(/£\s?(\d+)(?:\.(\d\d))?/g, (m, a, b) => pounds(a, b))
+    .replace(/\b(\d{1,2}):(\d\d)\b/g, (m, h, q) => { const H = +h, next = H % 12 + 1; return q === "00" ? h + " oclock" : q === "15" ? "quarter past " + H : q === "30" ? "half past " + H : q === "45" ? "quarter to " + next : +q < 30 ? (+q) + " past " + H : (60 - q) + " to " + next; })
+    .replace(/\bo clock\b/g, "oclock").replace(/\b1\/4\b|¼/g, "a quarter").replace(/\b1\/2\b|½/g, "a half").replace(/\b2\/3\b|⅔/g, "two thirds").replace(/(\d)\s?%/g, "$1 per cent").replace(/\bpercent\b/g, "per cent").replace(/\bgonna\b/g, "going to").replace(/\bwanna\b/g, "want to"))
+    .replace(/'/g, "");
+}
 function numWord(m){
+  if (LANG.numEn) return enNum(+m);
   if (NUM[m]) return NUM[m];
   const n = +m;
   if (LANG.numJoin && n > 20 && n < 100 && NUM[String(n - n % 10)] && NUM[String(n % 10)]) return NUM[String(n - n % 10)] + LANG.numJoin + NUM[String(n % 10)];
   return m;
 }
 function norm(s){
-  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  s = s.toLowerCase(); if (LANG.numEn) s = enSpoken(s);
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/wi-?fi/g, "wifi").replace(/\d+/g, m => " " + numWord(m) + " ")
     .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
 }
@@ -1070,6 +1727,29 @@ function align(T, H){
   const out = new Array(n).fill("miss"); let i = n, j = m;
   while (i > 0 && j > 0) { const v = W[i][j]; if (v && Math.abs(D[i][j] - (D[i - 1][j - 1] + v)) < 1e-9) { out[i - 1] = v === 1 ? "ok" : "close"; i--; j--; } else if (D[i - 1][j] >= D[i][j - 1]) i--; else j--; }
   return out;
+}
+// Words that sound the same (son/sun, eight/ate): the recognizer cannot tell them apart, so they count as equal.
+const SAME = {}; (LANG.sameSound || []).forEach(g => g.forEach(w => { SAME[w] = g[0]; }));
+const sound = s => s.split(" ").filter(Boolean).map(w => SAME[w] || w);
+// English: one written word can be more spoken words (I'm = I am), and the recognizer may run numbers or letters together.
+function judge(words, said){
+  const flat = words.flatMap((t, i) => sound(t.n).map(w => ({i, w})));
+  const T = flat.map(x => x.w), tries = [said];
+  if (/\d/.test(said)) tries.push(said.replace(/\d/g, " $& "));
+  const orig = words.map(t => straight(t.raw.toLowerCase())).join(" ");
+  // I'd = I would or I had, she's = she is or she has: accept what the recognizer wrote in full.
+  if (/'d\b/.test(orig)) tries.push(said.replace(/\b(i|you|he|she|it|we|they|there|who) had\b/gi, "$1 would"));
+  if (/'s\b/.test(orig)) tries.push(said.replace(/\b(he|she|it|there|that|who|what|where|how) has\b/gi, "$1 is"));
+  if (/\ba hundred\b/.test(orig)) tries.push(norm(said).replace(/\bone hundred\b/g, "a hundred"));
+  [["you're", "your"], ["they're", "their"], ["they're", "there"], ["it's", "its"], ["who's", "whose"], ["we're", "were"]].forEach(([a, b]) => { if (orig.includes(a)) tries.push(said.toLowerCase().replace(new RegExp("\\b" + b + "\\b", "g"), a)); });
+  let best = null, bestV = -1;
+  tries.forEach(x => {
+    const H = sound(norm(x));
+    const st = H.join("") === T.join("") ? T.map(() => "ok") : align(T, H);
+    const v = st.reduce((a, y) => a + (y === "ok" ? 1 : y === "close" ? 0.6 : 0), 0);
+    if (v > bestV) { bestV = v; best = st; }
+  });
+  return words.map((t, i) => { const p = best.filter((_, k) => flat[k].i === i); return p.every(x => x === "ok") ? "ok" : p.every(x => x === "miss") ? "miss" : "close"; });
 }
 const quiz = () => S.mode === "quiz";
 const lText = () => lStep === "sentence" ? lItem.ex : lItem.es;
@@ -1138,7 +1818,7 @@ function evaluateLesson(){
   toks.forEach(t => { if (t.free) t.s = "free"; });
   const H = norm(heard).split(" ").filter(Boolean);
   if (!H.length) { lPhase("Nič som nepočul. Ťukni a skús to znova, bližšie k telefónu.", true); return; }
-  const st = align(words.map(t => t.n), H);
+  const st = LANG.numEn ? judge(words, heard) : align(words.map(t => t.n), H);
   words.forEach((t, i) => { t.s = st[i]; });
   const ok = st.filter(x => x === "ok").length, close = st.filter(x => x === "close").length;
   const score = words.length ? Math.round(100 * (ok + 0.6 * close) / words.length) : 0;
@@ -1237,7 +1917,7 @@ $("lNext").onclick = () => {
   else {
     const s = it(lItem.id); P.items[lItem.id] = {b: s.b, h: (s.h || 0) + 1, t: s.t || 0}; touch();
     const L = LESSON[curN]; let i = L.items.indexOf(lItem) + 1;
-    if (i >= L.items.length) { i = 0; lNote("Prešiel si celú lekciu. Ideme znova od začiatku, alebo si otvor kartičky."); } else if (dict || !dictChecked) lNote("");
+    if (i >= L.items.length) { i = 0; lNote(LT.lessonDone || "Prešiel si celú lekciu. Ideme znova od začiatku, alebo si otvor kartičky."); } else if (dict || !dictChecked) lNote("");
     S.pos[curN] = i; saveSettings(); lItem = L.items[i]; lStep = "phrase"; lEval = null; revealed = false; heard = "";
   }
   renderLesson(); playPrompt();
@@ -1259,8 +1939,8 @@ $("testVoice").onclick = () => sayOnce(LT.testPhrase || "Hola, ¿qué tal? Vamos
 let xItem = null, xDone = false;
 const xList = () => (LESSON[curN].ex || []).flatMap(b => b.items.map(it => Object.assign({ins: b.ins}, it)));
 const xFold = s => { s = s.normalize("NFC").replace(/\u0301/g, ""); const f = LANG.fold || {}; for (const k in f) s = s.split(k).join(f[k]); return s; };
-const xNorm = s => xFold(s.toLowerCase()).replace(/[¿?¡!.,;:«»"“”]/g, " ").replace(/\s+/g, " ").trim();
-const xBare = s => xNorm(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
+const xNorm = s => expand(xFold(s.toLowerCase())).replace(/[¿?¡!.,;:«»"“”]/g, " ").replace(/\s+/g, " ").trim();
+const xBare = s => CONTR ? straight(s.toLowerCase()).replace(/'/g, "").replace(/[^a-z0-9]+/g, " ").trim() : xNorm(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
 if (!S.xpos || typeof S.xpos !== "object") S.xpos = {};
 function xLoad(){ const L = xList(); if (!L.length) { xItem = null; return; } let i = +S.xpos[curN] || 0; if (i >= L.length) i = 0; xItem = L[i]; xDone = false; }
 function xAns(ans){
@@ -1324,7 +2004,7 @@ const FULLKEYS = !!LANG.fullKeys;
 function renderKeys(){
   const box = $("xKeys"), rows = LANG.keys || [["á", "é", "í", "ó", "ú", "ñ", "ü"]];
   const btn = c => '<button type="button">' + esc(c) + '</button>';
-  if (!FULLKEYS) { box.className = "keys"; box.innerHTML = rows.flat().map(btn).join(""); return; }
+  if (!FULLKEYS) { box.className = "keys"; box.innerHTML = rows.flat().map(btn).join("") + (LT.keysNote ? '<span class="pkey" style="align-self:center">' + esc(LT.keysNote) + '</span>' : ""); return; }
   const onScreen = S.kbd !== "phone";
   box.className = "keys full"; box.hidden = !onScreen;
   box.innerHTML = rows.map(r => '<div class="krow">' + r.map(btn).join("") + '</div>').join("") +
@@ -1397,7 +2077,7 @@ function cardPool(){
 function renderCardSelect(){
   const sel = $("cSel"); sel.innerHTML = "";
   const allN = COURSE.lessons.map(l => l.n).filter(ready);
-  if (allN.length) { const o = document.createElement("option"); o.value = "all"; o.textContent = "Všetky lekcie (" + allN.reduce((a, n) => a + LESSON[n].items.length, 0) + " slov)"; sel.append(o); }
+  if (allN.length && COURSE.levels.length > 1) { const o = document.createElement("option"); o.value = "all"; o.textContent = "Všetky lekcie (" + allN.reduce((a, n) => a + LESSON[n].items.length, 0) + " slov)"; sel.append(o); }
   COURSE.levels.forEach(lv => {
     const rs = lv.lessons.filter(ready); if (!rs.length) return;
     const g = document.createElement("optgroup"); g.label = lv.id + " · " + lv.name;
@@ -1425,204 +2105,4 @@ function renderCard(open){
   $("cAns").textContent = fwd ? card.sk : card.es;
   $("cEx").textContent = card.ex; $("cExSk").textContent = card.exSk;
   $("cBack").hidden = !open; $("cRate").hidden = !open; $("cReveal").hidden = open;
-  $("dirSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === S.dir));
-  const pool = cardPool(); const known = pool.filter(x => it(x.id).b >= 3).length;
-  $("cStat").textContent = "V tomto výbere vieš " + known + " z " + pool.length + " slov.";
-}
-const hearCard = () => { if (card) sayOnce(card.es, "es"); };
-$("cHear").onclick = hearCard;
-$("cReveal").onclick = () => { renderCard(true); if (S.dir === "sk") hearCard(); };
-function rateCard(ok){
-  const s = it(card.id);
-  P.items[card.id] = {b: ok ? Math.min(4, s.b + 1) : Math.max(0, s.b - 2), h: s.h || 0, t: Date.now()};
-  tick(); touch(); nextCard(); if (S.dir === "es") hearCard();
-}
-$("cYes").onclick = () => rateCard(true);
-$("cNo").onclick = () => rateCard(false);
-$("dirSeg").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.dir = b.dataset.d; saveSettings(); renderCard(false); };
-
-/* ---------- Grammar reference ---------- */
-let GRAM = null, VERBS = null, gReady = null;
-function loadGrammar(){
-  if (!gReady) gReady = Promise.all([fetch(DATA + "grammar.json", {cache: "no-cache"}).then(r => r.json()), fetch(DATA + "verbs.json", {cache: "no-cache"}).then(r => r.json())])
-    .then(([g, v]) => { GRAM = g; VERBS = v; if (v.persons) PERSONS = v.persons; if (v.irrTables) IRR_TABLES = v.irrTables; if (v.impLabels) IMP_LABELS = v.impLabels; }).catch(e => { gReady = null; throw e; });
-  return gReady;
-}
-let PERSONS = ["yo", "tú", "él, ella, usted", "nosotros", "vosotros", "ellos, ustedes"];
-const stemOf = m => m.stem != null ? m.stem : m.inf.slice(0, -2);
-const plain = s => String(s).replace(/\*/g, "");
-const sayBtn = (html, cls, text) => '<button class="form' + (cls ? " " + cls : "") + '" data-f="' + esc(text != null ? text : plain(html)) + '">' + html + '</button>';
-function renderGrammar(){
-  $("gTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === (S.gTab || "rules")));
-  ["rules", "conj", "irr"].forEach(t => { $({rules: "gRules", conj: "gConj", irr: "gIrr"}[t]).hidden = t !== (S.gTab || "rules"); });
-  if (!GRAM) {
-    $("gChapters").innerHTML = '<p class="loading">Načítavam gramatiku…</p>';
-    loadGrammar().then(renderGrammar).catch(() => { $("gChapters").innerHTML = '<p class="warn">Gramatiku sa nepodarilo načítať. Skontroluj pripojenie a otvor ju znova.</p>'; });
-    return;
-  }
-  const t = S.gTab || "rules";
-  if (t === "rules") renderRules();
-  if (t === "conj") renderConj();
-  if (t === "irr") renderIrr();
-}
-function sectionHTML(s){
-  let h = '<div class="gsec"><div class="gsec-h"><h3>' + fmt(s.t) + '</h3><span class="lvl">' + s.lv + '</span></div>';
-  h += (s.p || []).map(x => '<p>' + fmt(x) + '</p>').join("");
-  if (s.tab) h += '<div class="scroll"><table class="gtable"><thead><tr>' + s.tab.h.map(x => '<th>' + fmt(x) + '</th>').join("") + '</tr></thead><tbody>' +
-    s.tab.r.map(r => '<tr>' + r.map(c => '<td>' + fmt(c) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
-  return h + '</div>';
-}
-function renderRules(){
-  const lv = S.gLevel || "all";
-  $("gLevels").innerHTML = ["all", "A1", "A2", "B1", "B2"].map(x => '<button class="chip" data-l="' + x + '" aria-pressed="' + (x === lv) + '">' + (x === "all" ? "Všetky úrovne" : "do " + x) + '</button>').join("");
-  const order = {A1: 1, A2: 2, B1: 3, B2: 4};
-  const q = norm($("gSearch").value || "");
-  const out = GRAM.chapters.map((c, ci) => {
-    const secs = c.s.filter(s => (lv === "all" || order[s.lv] <= order[lv]) && (!q || norm(c.t + " " + s.t + " " + (s.p || []).join(" ") + " " + (s.tab ? s.tab.h.concat(...s.tab.r).join(" ") : "")).includes(q)));
-    if (!secs.length) return "";
-    return '<details class="chap"' + (q || S.gOpen === ci ? " open" : "") + ' data-c="' + ci + '"><summary><span>' + esc(c.t) + '</span><span class="pkey">' + secs.length + '</span></summary><div class="chap-in">' + secs.map(sectionHTML).join("") + '</div></details>';
-  }).join("");
-  $("gChapters").innerHTML = out || '<p class="hint">Nič som nenašiel. Skús iné slovo.</p>';
-}
-$("gSearch").addEventListener("input", () => renderRules());
-$("gLevels").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; S.gLevel = b.dataset.l; saveSettings(); renderRules(); };
-$("gChapters").addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chap") && d.open) { S.gOpen = +d.dataset.c; saveSettings(); } }, true);
-$("gTabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.gTab = b.dataset.g; saveSettings(); renderGrammar(); window.scrollTo(0, $("gTabs").offsetTop - 70); };
-
-function markEnding(form, stem){
-  const words = form.split(" "), last = words.pop();
-  const w = last.startsWith(stem) ? esc(stem) + "<b>" + esc(last.slice(stem.length)) + "</b>" : "<b>" + esc(last) + "</b>";
-  return (words.length ? esc(words.join(" ")) + " " : "") + w;
-}
-function renderConj(){
-  const M = VERBS.models;
-  const head = '<tr><th></th>' + M.map(m => '<th>' + esc(m.inf) + '<br><span class="val" style="text-transform:none;letter-spacing:0;font-weight:500">' + esc(m.sk) + '</span></th>').join("") + '</tr>';
-  const cards = VERBS.tenses.map(t => '<div class="gsec"><div class="gsec-h"><h3>' + esc(t.name) + '</h3><span class="lvl">' + t.level + '</span></div><p>' + fmt(t.use) + '</p><div class="scroll"><table class="gtable ctable"><thead>' + head + '</thead><tbody>' +
-    (t.rows || PERSONS).map((p, i) => '<tr><td class="per">' + p + '</td>' + M.map(m => '<td>' + (m.t[t.k] && m.t[t.k][i] ? '<button class="form" data-f="' + esc(m.t[t.k][i]) + '">' + markEnding(m.t[t.k][i], (m.stems && m.stems[t.k]) || stemOf(m)) + '</button>' : '—') + '</td>').join("") + '</tr>').join("") +
-    '</tbody></table></div></div>');
-  const impRows = [["tú", 0], ["usted", 1], ["nosotros", 2], ["vosotros", 3], ["ustedes", 4]];
-  if (M[0].imp) cards.push('<div class="gsec"><div class="gsec-h"><h3>Rozkazovací spôsob (imperativo)</h3><span class="lvl">A2</span></div><p>Kladný a záporný rozkaz. Záporný sa tvorí z prítomného subjunktívu.</p><div class="scroll"><table class="gtable ctable"><thead>' + head + '</thead><tbody>' +
-    impRows.map(([p, i]) => '<tr><td class="per">' + p + '</td>' + M.map(m => '<td><button class="form" data-f="' + esc(m.imp.aff[i]) + '">' + markEnding(m.imp.aff[i], stemOf(m)) + '</button><br><span class="val">' + esc(m.imp.neg[i]) + '</span></td>').join("") + '</tr>').join("") +
-    '</tbody></table></div></div>');
-  if (M[0].part) cards.push('<div class="gsec"><div class="gsec-h"><h3>Príčastie a gerundium</h3><span class="lvl">A1</span></div><div class="scroll"><table class="gtable ctable"><thead>' + head + '</thead><tbody>' +
-    '<tr><td class="per">príčastie</td>' + M.map(m => '<td>' + sayBtn(markEnding(m.part, stemOf(m)), "", m.part) + '</td>').join("") + '</tr>' +
-    '<tr><td class="per">gerundium</td>' + M.map(m => '<td>' + sayBtn(markEnding(m.ger, stemOf(m)), "", m.ger) + '</td>').join("") + '</tr></tbody></table></div></div>');
-  $("gConjList").innerHTML = cards.join("");
-}
-function irrTable(v, cols, rows){
-  cols = cols.filter(([k]) => v[k]);
-  if (!cols.length) return "";
-  return '<div class="scroll"><table class="gtable ctable"><thead><tr><th></th>' + cols.map(c => '<th>' + c[1] + '</th>').join("") + '</tr></thead><tbody>' +
-    (rows || PERSONS).map((p, i) => '<tr><td class="per">' + p + '</td>' + cols.map(([k]) => '<td>' + (v[k][i] ? sayBtn(esc(v[k][i]), v[k + "X"] && v[k + "X"][i] ? "irr" : "", v[k][i]) : '—') + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
-}
-let IRR_TABLES = [{cols: [["pres", "Prítomný čas"], ["indef", "Indefinido"], ["impf", "Imperfecto"]]}, {cols: [["fut", "Futuro"], ["cond", "Condicional"]]}, {cols: [["spres", "Subj. prítomný"], ["simpf", "Subj. imperfecto"]]}];
-let IMP_LABELS = ["tú", "usted", "vosotros"];
-function renderIrr(){
-  $("gGroups").innerHTML = '<thead><tr><th>Skupina</th><th>Kde</th><th>Príklady</th></tr></thead><tbody>' + GRAM.groups.map(g => '<tr><td>' + fmt(g[0]) + '</td><td>' + fmt(g[1]) + '</td><td>' + fmt(g[2]) + '</td></tr>').join("") + '</tbody>';
-  const q = norm($("gVerbSearch").value || "");
-  const list = VERBS.irregular.filter(v => !q || norm(v.inf + " " + v.sk).includes(q));
-  $("gVerbs").innerHTML = list.map(v => '<details class="chap verb"><summary><span><b class="vinf">' + esc(v.inf) + '</b> <span class="val">' + esc(v.sk) + '</span></span><span class="tag">' + esc(v.grp) + '</span></summary><div class="chap-in">' +
-    IRR_TABLES.map(tb => irrTable(v, tb.cols, tb.rows)).join("") +
-    '<div class="scroll"><table class="gtable ctable"><tbody>' +
-    (v.imp ? '<tr><td class="per">rozkaz</td><td>' + IMP_LABELS.map((p, i) => v.imp[i] ? '<span class="val">' + p + ':</span> ' + sayBtn(esc(v.imp[i]), v.impX && v.impX[i] ? "irr" : "", v.imp[i]) : "").filter(Boolean).join(" &nbsp; ") + '</td></tr>' : "") +
-    (v.part ? '<tr><td class="per">príčastie</td><td>' + sayBtn(esc(v.part), v.partX ? "irr" : "", v.part) + '</td></tr>' : "") +
-    (v.ger ? '<tr><td class="per">gerundium</td><td>' + sayBtn(esc(v.ger), v.gerX ? "irr" : "", v.ger) + '</td></tr>' : "") +
-    (v.note ? '<tr><td class="per">pozor</td><td>' + fmt(v.note) + '</td></tr>' : "") +
-    '</tbody></table></div></div></details>').join("") || '<p class="hint">Toto sloveso v zozname nie je.</p>';
-}
-$("gVerbSearch").addEventListener("input", () => renderIrr());
-$("v-gramatika").addEventListener("click", e => { const b = e.target.closest("button.form"); if (!b) return; const f = b.dataset.f; if (f && f !== "—") sayOnce(f.replace(/\s*\(.*\)/, ""), "es", {rate: S.rate * 0.85}); });
-
-/* ---------- Progress ---------- */
-function streak(){
-  const set = new Set(P.days); let n = 0; const d = new Date();
-  if (!set.has(today())) d.setDate(d.getDate() - 1);
-  while (set.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
-  return n;
-}
-function renderProgress(){
-  const all = Object.values(ITEMS);
-  $("stKnown").textContent = all.filter(x => it(x.id).b >= 3).length;
-  $("stKnownOf").textContent = "z " + all.length + " slov vieš";
-  $("stStreak").textContent = streak(); $("stMins").textContent = Math.round(P.mins);
-  $("stPron").textContent = Object.values(P.pron).filter(v => v >= 90).length;
-  $("progLevels").innerHTML = COURSE.levels.map(lv => {
-    const rs = lv.lessons.filter(ready);
-    if (!rs.length) return '<div class="panel"><h3>' + lv.id + ' · ' + esc(lv.name) + '</h3><p class="hint" style="margin-top:4px">Lekcie ' + lv.lessons[0] + '–' + lv.lessons[lv.lessons.length - 1] + ' pripravujem.</p></div>';
-    return '<div class="panel view"><h3>' + lv.id + ' · ' + esc(lv.name) + '</h3>' + rs.map(n => { const st = lessonStats(n);
-      return '<a class="prow" href="#lekcia-' + n + '"><span class="tp"><b>' + n + '. ' + esc(LESSON[n].title) + '</b><span>' + st.known + ' vieš · ' + (st.known + st.practiced) + '/' + st.total + '</span></span><span class="bar">' + barHTML(st) + '</span></a>'; }).join("") + '</div>';
-  }).join("");
-}
-let armed = false, armT = null;
-$("resetBtn").onclick = () => {
-  const b = $("resetBtn");
-  if (!armed) { armed = true; b.classList.add("armed"); b.textContent = "Naozaj vymazať? Ťukni znova"; armT = setTimeout(() => { armed = false; b.classList.remove("armed"); b.textContent = "Vymazať pokrok"; }, 4000); return; }
-  clearTimeout(armT); armed = false; b.classList.remove("armed"); b.textContent = "Pokrok vymazaný";
-  P = normalizeP(null); P.updated = Date.now(); LS.set(STORE + ".progress", P); scheduleSync(); refresh();
-  setTimeout(() => { b.textContent = "Vymazať pokrok"; }, 2500);
-};
-function bMsg(t){ $("bMsg").textContent = t; }
-$("bCopy").onclick = () => {
-  const text = JSON.stringify(P);
-  const fallback = () => { $("bText").value = text; $("bText").select(); bMsg("Zálohu som označil v poli. Skopíruj ju podržaním prsta."); };
-  try { navigator.clipboard.writeText(text).then(() => bMsg("Záloha je skopírovaná. Vlož ju napríklad do poznámok."), fallback); } catch(e){ fallback(); }
-};
-$("bRestore").onclick = () => {
-  let data; try { data = JSON.parse($("bText").value); } catch(e){ data = null; }
-  if (!data || typeof data !== "object" || !data.items) { bMsg("Toto nie je platná záloha. Vlož celý text, ktorý si skopíroval."); return; }
-  P = mergeP(P, data); migrate(); LS.set(STORE + ".progress", P); scheduleSync(); refresh(); $("bText").value = ""; bMsg("Pokrok je obnovený.");
-};
-
-/* ---------- Routing ---------- */
-const VIEWS = ["kurz", "lekcia", "karticky", "gramatika", "pokrok"];
-function route(){
-  if (!COURSE) return;
-  const h = location.hash.slice(1);
-  let v = "kurz", n = null;
-  const m = /^lekcia-(\d+)$/.exec(h);
-  if (m && LESSON[+m[1]]) { v = "lekcia"; n = +m[1]; } else if (VIEWS.includes(h) && h !== "lekcia") v = h;
-  if (v !== "lekcia") stopEverything();
-  VIEWS.forEach(x => { $("v-" + x).hidden = x !== v; });
-  const tab = v === "lekcia" ? "kurz" : v;
-  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.r === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  if (v === "kurz") renderCourse();
-  if (v === "lekcia") openLesson(n);
-  if (v === "karticky") { renderCardSelect(); if (!card || !cardPool().includes(card)) nextCard(); else renderCard(!$("cBack").hidden); }
-  if (v === "gramatika") renderGrammar();
-  if (v === "pokrok") renderProgress();
-  window.scrollTo(0, 0);
-}
-window.addEventListener("hashchange", route);
-function refresh(){
-  if (!COURSE) return;
-  const h = location.hash.slice(1);
-  if (h === "pokrok") renderProgress(); else if (h === "karticky") renderCard(!$("cBack").hidden); else if (/^lekcia-/.test(h)) { renderLessonBar(); if (!$("lsOverview").hidden) renderGroups(); } else renderCourse();
-}
-
-/* ---------- Standalone app (GitHub Pages) ---------- */
-let installEvt = null;
-if (!IN_CLAUDE) {
-  const add = (rel, href, extra) => { const l = document.createElement("link"); l.rel = rel; l.href = href; Object.assign(l, extra || {}); document.head.append(l); };
-  installEvt = window.__paseoInstall; if (installEvt) $("installBtn").hidden = false;
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("installBtn").hidden = false; });
-  addEventListener("appinstalled", () => { installEvt = null; $("installBtn").hidden = true; });
-}
-$("installBtn").onclick = async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch(e){} installEvt = null; $("installBtn").hidden = true; };
-
-/* ---------- Boot ---------- */
-setSync(false);
-$("roleplay").checked = S.roleplay; $("dSk").checked = S.dSk; $("withSentence").checked = !!S.withSentence;
-renderMode(); renderRate(); renderVoices(); renderKeys();
-loadData().then(() => {
-  if (migrate()) { LS.set(STORE + ".progress", P); scheduleSync(); }
-  $("loading").hidden = true;
-  route();
-}).catch(err => {
-  console.error(err);
-  $("loading").innerHTML = "Kurz sa nepodarilo načítať. Skontroluj pripojenie a <button class=\"btn\" id=\"retry\">skús znova</button>";
-  const r = $("retry"); if (r) r.onclick = () => location.reload();
-});
-}
-</script>
-</body>
-</html>
+  $("dirSeg").querySelectorAll("button").f
